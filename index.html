@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmut Emre Narol</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;--surface:#111118;--border:#1e1e2e;
+    --accent:#7c6af7;--accent2:#4ecdc4;--accent3:#f7c948;
+    --text:#e8e6f0;--muted:#6b6980;--mono:'Space Mono',monospace;--sans:'Syne',sans-serif
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+  .noise{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(124,106,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,106,247,.04) 1px,transparent 1px);background-size:48px 48px}
+  main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  .hero{padding:5rem 0 3rem;border-bottom:1px solid var(--border)}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--accent2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+  .tag::before{content:'';width:24px;height:1px;background:var(--accent2)}
+  h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:1rem}
+  h1 span{color:var(--accent)}
+  .hero-sub{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.8;max-width:520px}
+  .hero-sub strong{color:var(--accent3);font-weight:400}
+  .dots{display:flex;gap:6px;margin-top:2rem}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .dot:nth-child(1){background:var(--accent)}
+  .dot:nth-child(2){background:var(--accent2)}
+  .dot:nth-child(3){background:var(--accent3)}
+  section{padding:3rem 0;border-bottom:1px solid var(--border)}
+  .sec-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:2rem;display:flex;align-items:center;gap:10px}
+  .sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  .sec-num{color:var(--accent);margin-right:4px}
+  .about-text{font-size:1.05rem;line-height:1.8;color:#b8b5cc;max-width:600px}
+  .edu-item{display:grid;grid-template-columns:auto 1fr;gap:0 1.5rem;margin-bottom:2rem;align-items:start}
+  .edu-year{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:4px;white-space:nowrap}
+  .edu-name{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:4px}
+  .edu-detail{font-family:var(--mono);font-size:11px;color:var(--accent2);margin-bottom:4px}
+  .edu-desc{font-size:.85rem;color:var(--muted);line-height:1.6}
+  .erasmus-badge{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--accent3);border:1px solid rgba(247,201,72,.25);padding:2px 8px;border-radius:3px;margin-top:6px}
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:600px){.projects{grid-template-columns:1fr}}
+  .proj-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;border-radius:8px;transition:border-color .2s,transform .2s;cursor:default}
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .proj-icon{font-size:18px;margin-bottom:.75rem}
+  .proj-name{font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--text)}
+  .proj-desc{font-size:.8rem;color:var(--muted);line-height:1.6}
+  .proj-tag{display:inline-block;font-family:var(--mono);font-size:9px;color:var(--accent);background:rgba(124,106,247,.1);border:1px solid rgba(124,106,247,.2);padding:2px 7px;border-radius:3px;margin-top:.75rem;margin-right:4px}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+  .skill{font-family:var(--mono);font-size:11px;padding:5px 12px;border:1px solid var(--border);border-radius:3px;color:var(--muted);transition:all .2s;cursor:default}
+  .skill:hover{border-color:var(--accent2);color:var(--accent2)}
+  .skill.hot{border-color:rgba(124,106,247,.4);color:var(--accent);background:rgba(124,106,247,.06)}
+  .exp-block{display:flex;gap:1.5rem;align-items:flex-start}
+  .exp-line{width:1px;background:var(--border);flex-shrink:0;margin-top:8px;align-self:stretch}
+  .exp-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+  .exp-role{font-size:1rem;font-weight:700;margin-bottom:4px}
+  .exp-place{font-family:var(--mono);font-size:11px;color:var(--accent2);margin-bottom:.5rem}
+  .exp-desc{font-size:.85rem;color:var(--muted);line-height:1.6}
+  .interests{display:flex;flex-wrap:wrap;gap:.75rem}
+  .interest{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:8px 14px;border-radius:6px}
+  .interest::before{content:'◆';font-size:8px;color:var(--accent3)}
+  .lang-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+  .lang-name{font-weight:700;font-size:.95rem;min-width:80px}
+  .lang-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+  .lang-fill{height:100%;border-radius:2px}
+  .lang-level{font-family:var(--mono);font-size:10px;color:var(--accent2)}
+  footer{padding:2rem 0 0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  footer span{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="grid-bg"></div>
+<main>
+
+  <section class="hero" style="border-top:none">
+    <div class="tag">Bilgisayar Mühendisi &amp; Araştırmacı</div>
+    <h1>Mahmut<br>Emre <span>Narol</span></h1>
+    <p class="hero-sub">
+      Otonom sistemler · Yapay zeka · Savunma teknolojileri<br>
+      <strong>KTO Karatay Üniversitesi</strong> · Erasmus+ / <strong>Università del Molise</strong>
+    </p>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">01</span> hakkımda</div>
+    <p class="about-text">
+      Bilgisayar mühendisliği 2. sınıf öğrencisiyim. Otonom sistemler, robotik ve yapay zeka üzerine çalışıyor; bu alanlarda gerçek dünya problemlerine çözüm üretmeyi hedefliyorum. İtalya'da Erasmus+ deneyimimin ardından hem teknik hem de uluslararası bakış açıma kattığım derinlikle araştırmalarımı sürdürüyorum.
+    </p>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">02</span> eğitim</div>
+    <div class="edu-item">
+      <div class="edu-year">2023 →</div>
+      <div>
+        <div class="edu-name">KTO Karatay Üniversitesi</div>
+        <div class="edu-detail">Lisans — Bilgisayar Mühendisliği · Konya, TR</div>
+        <div class="edu-desc">2. sınıf öğrencisi. Yapay zeka, robotik ve gömülü sistemler odaklı müfredat.</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2025–2026</div>
+      <div>
+        <div class="edu-name">Università degli Studi del Molise</div>
+        <div class="edu-detail">Erasmus+ Değişim Programı · Campobasso, İtalya</div>
+        <div class="edu-desc">Eylül 2025 – Şubat 2026 döneminde yürütülen uluslararası akademik değişim.</div>
+        <div class="erasmus-badge">✦ Erasmus+</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">03</span> deneyim</div>
+    <div class="exp-block">
+      <div class="exp-dot"></div>
+      <div class="exp-line"></div>
+      <div>
+        <div class="exp-role">Full Stack Eğitimi &amp; Stajyer</div>
+        <div class="exp-place">Acunmedya Akademi — 2025</div>
+        <div class="exp-desc">TypeScript ve Next.js teknolojileri üzerine yoğunlaşan kapsamlı yazılım eğitimi ve staj programı. Modern web mimarileri ve production-grade uygulama geliştirme pratiği.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">04</span> projeler</div>
+    <div class="projects">
+      <div class="proj-card">
+        <div class="proj-icon">🧠</div>
+        <div class="proj-name">Nexus — Bilişsel İşletim Sistemi</div>
+        <div class="proj-desc">RSS beslemelerini ve Gemini API'yi entegre ederek stratejik haber analizi gerçekleştiren sistem. Mimari tasarım ve tam geliştirme süreci.</div>
+        <div><span class="proj-tag">LLM</span><span class="proj-tag">API</span><span class="proj-tag">RSS</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">🛰️</div>
+        <div class="proj-name">EuroSAT Uydu Görüntüsü Sınıflandırma</div>
+        <div class="proj-desc">Makine öğrenimi modelleri eğitilerek %96.8 doğruluk oranına ulaşan uydu görüntüsü sınıflandırma projesi.</div>
+        <div><span class="proj-tag">ML</span><span class="proj-tag">CNN</span><span class="proj-tag">%96.8</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">📊</div>
+        <div class="proj-name">Finansal Araç Geliştirme</div>
+        <div class="proj-desc">Python ve PyQt5 kullanılarak tasarlanan masaüstü finansal uygulama. GUI odaklı, kullanıcı dostu arayüz.</div>
+        <div><span class="proj-tag">Python</span><span class="proj-tag">PyQt5</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">🔌</div>
+        <div class="proj-name">IoT Simülasyonu</div>
+        <div class="proj-desc">Nesnelerin İnterneti prensipleri kullanılarak Tinkercad üzerinde tasarlanan ve simüle edilen sistem projesi.</div>
+        <div><span class="proj-tag">IoT</span><span class="proj-tag">Tinkercad</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">05</span> yetkinlikler</div>
+    <div class="skills-grid">
+      <span class="skill hot">Python</span>
+      <span class="skill hot">TypeScript</span>
+      <span class="skill hot">Next.js</span>
+      <span class="skill hot">Machine Learning</span>
+      <span class="skill">C</span>
+      <span class="skill">PyQt5</span>
+      <span class="skill hot">ROS</span>
+      <span class="skill">Gazebo</span>
+      <span class="skill hot">LLM / API Entegrasyonu</span>
+      <span class="skill">Gemini API</span>
+      <span class="skill">Ryzen / RTX Optimizasyonu</span>
+      <span class="skill">IoT</span>
+      <span class="skill">Tinkercad</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">06</span> ilgi alanları</div>
+    <div class="interests">
+      <div class="interest">Otonom Sistemler</div>
+      <div class="interest">Robotik Teknolojileri</div>
+      <div class="interest">Savunma Sanayii</div>
+      <div class="interest">İnsansız Hava Araçları</div>
+      <div class="interest">Yapay Zeka Araştırması</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-num">07</span> dil</div>
+    <div style="max-width:400px">
+      <div class="lang-row">
+        <div class="lang-name">Türkçe</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%;background:linear-gradient(90deg,var(--accent3),#f7a348)"></div></div>
+        <div class="lang-level">Anadil</div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-name">İngilizce</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:88%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div>
+        <div class="lang-level">İleri Seviye</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Mahmut Emre Narol · Konya, Türkiye · <span>Bilgisayar Mühendisliği Öğrencisi</span></p>
+  </footer>
+
+</main>
+</body>
+</html>
