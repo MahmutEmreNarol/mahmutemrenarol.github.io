@@ -1,193 +1,1366 @@
 <!DOCTYPE html>
-<html lang="tr">
-
+<html lang="tr" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahmut Emre Narol | Gömülü ve Sistem Yazılımı</title>
-    <meta name="description" content="Mahmut Emre Narol — bilgisayar mühendisliği, STM32, C/C++, CUDA ve seçili mühendislik projeleri.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmut Emre Narol — Gömülü &amp; Sistem Yazılımı</title>
+  <meta name="description" content="Mahmut Emre Narol — Bilgisayar ve Elektrik-Elektronik Mühendisliği (ÇAP) öğrencisi. Gömülü sistemler, STM32, Linux sistem programlama ve CUDA GPU hesaplama portföyü." />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            canvas: {
+              light: '#FAFAFA',
+              dark: '#0B0C0F',
+            },
+            surface: {
+              light: '#FFFFFF',
+              dark: '#12141A',
+            },
+            ink: {
+              primary: '#111113',
+              secondary: '#52525B',
+              darkPrimary: '#F4F4F5',
+              darkSecondary: '#A1A1AA',
+            },
+            hairline: {
+              light: '#E4E4E7',
+              dark: '#23262F',
+            },
+            accent: {
+              light: '#0B57D0',
+              dark: '#60A5FA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent theme flicker before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem('men_portfolio_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) {
+        // Safely ignore storage errors in restricted environments
+      }
+    })();
+  </script>
+
+  <style>
+    /* Subtle scroll-reveal transition respecting prefers-reduced-motion */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Clean Resume / PDF Print Styles */
+    @page {
+      margin: 14mm 14mm;
+    }
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #111113 !important;
+        font-size: 11pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .print-card-clean {
+        background: #FFFFFF !important;
+        border-color: #D4D4D8 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .project-card {
+        display: flex !important;
+      }
+    }
+  </style>
 </head>
 
-<body>
-    <div class="background-elements">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
+<body id="top" class="bg-canvas-light dark:bg-canvas-dark text-ink-primary dark:text-ink-darkPrimary font-sans antialiased selection:bg-accent-light/15 selection:text-accent-light dark:selection:bg-accent-dark/25 dark:selection:text-accent-dark transition-colors duration-200 overflow-x-hidden">
 
-    <div class="container">
-        <!-- Header -->
-        <header class="glass-panel slide-up">
-            <div class="header-content">
-                <div class="profile-info">
-                    <h1>Mahmut Emre Narol</h1>
-                    <h2>Bilgisayar Mühendisliği Öğrencisi | Gömülü ve Sistem Yazılımı</h2>
-                    <div class="contact-links">
-                        <a href="mailto:mahmutemrenarol@gmail.com"><i class="fas fa-envelope"></i> mahmutemrenarol@gmail.com</a>
-                        <span><i class="fas fa-phone"></i> 0553 169 03 90</span>
-                        <span><i class="fas fa-map-marker-alt"></i> Konya, Türkiye</span>
-                        <a href="https://github.com/MahmutEmreNarol" class="social-link"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </header>
+  <!-- Sticky Frosted-Glass Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 w-full border-b border-hairline-light/90 dark:border-hairline-dark/90 bg-canvas-light/80 dark:bg-canvas-dark/80 backdrop-blur-[14px] transition-colors duration-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="inline-flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-light dark:focus-visible:ring-accent-dark rounded-lg py-1">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark font-mono text-xs font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary group-hover:border-accent-light dark:group-hover:border-accent-dark transition-colors">
+          MEN
+        </span>
+        <span class="hidden sm:inline text-sm font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+          Mahmut Emre Narol
+        </span>
+      </a>
 
-        <div class="main-content">
-            <!-- Left Column -->
-            <div class="column left-column slide-up-delay-1">
-                <!-- Profile -->
-                <section class="glass-panel section-block">
-                    <h3 class="section-title"><i class="fas fa-user-circle"></i> Profil Özeti</h3>
-                    <p class="summary-text">Bilgisayar mühendisliği öğrencisiyim. Bilgisayar bilimlerine, düşük seviyeli yazılıma, işletim sistemlerine ve yapay zekâya ilgi duyuyorum. Bilgisayar sistemlerini donanımdan uygulama katmanına kadar bir bütün olarak anlamayı ve geliştirmeyi hedefliyorum.</p>
-                    <p class="summary-text">Çalışmalarım makine öğrenmesi, derin öğrenme, sistem programlama ve gömülü yazılım alanlarını kapsıyor. Özellikle bilgisayar mimarisi, yazılım-donanım etkileşimi, hesaplama performansı ve sistem güvenilirliği üzerine kendimi geliştiriyorum.</p>
-                    <p class="summary-text">Teknolojilerin temel çalışma prensiplerini anlamaya, farklı mühendislik problemlerini keşfetmeye ve öğrendiklerimi uygulamaya dökmeye önem veriyorum. Uzun vadede güvenilir, verimli ve gerçek problemlere çözüm üreten teknolojilerin geliştirilmesinde rol almayı hedefliyorum.</p>
-                </section>
+      <!-- Center Navigation (Desktop) -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+        <a href="#experience" data-i18n="nav.experience" class="px-3 py-2 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+          Deneyim
+        </a>
+        <a href="#projects" data-i18n="nav.projects" class="px-3 py-2 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+          Projeler
+        </a>
+        <a href="#education" data-i18n="nav.education" class="px-3 py-2 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+          Eğitim
+        </a>
+        <a href="#skills" data-i18n="nav.skills" class="px-3 py-2 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+          Yetenekler
+        </a>
+      </nav>
 
-                <!-- Education -->
-                <section class="glass-panel section-block">
-                    <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Eğitim</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h4 class="item-title">Bilgisayar Mühendisliği (Lisans)</h4>
-                            <div class="item-subtitle">KTO Karatay Üniversitesi | 2023 – Devam Ediyor</div>
-                            <p class="item-desc">Not ortalaması: 3.33 / 4.00</p>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h4 class="item-title">Erasmus+ Değişim Programı</h4>
-                            <div class="item-subtitle">University of Molise, İtalya | Eylül 2025 – Şubat 2026</div>
-                            <p class="item-desc">Bilgisayar Bilimleri odaklı uluslararası değişim programı. Not ortalaması: 3.60 / 4.00</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Skills -->
-                <section class="glass-panel section-block">
-                    <h3 class="section-title"><i class="fas fa-code"></i> Yetenekler</h3>
-
-                    <div class="skill-category">
-                        <h4>Programlama</h4>
-                        <div class="skill-tags">
-                            <span class="tag">C</span>
-                            <span class="tag">C++</span>
-                            <span class="tag">Python</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h4>Gömülü Sistemler ve GPU</h4>
-                        <div class="skill-tags">
-                            <span class="tag">STM32F407</span>
-                            <span class="tag">STM32CubeIDE</span>
-                            <span class="tag">ST-Link / SWD</span>
-                            <span class="tag">USB DFU</span>
-                            <span class="tag">CUDA</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h4>Geliştirme ve Veri Analizi</h4>
-                        <div class="skill-tags">
-                            <span class="tag">Linux</span>
-                            <span class="tag">Git</span>
-                            <span class="tag">CMake</span>
-                            <span class="tag">NumPy</span>
-                            <span class="tag">Pandas</span>
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">scikit-learn</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Languages -->
-                <section class="glass-panel section-block">
-                    <h3 class="section-title"><i class="fas fa-globe"></i> Yabancı Dil</h3>
-                    <div class="language-item">
-                        <span class="lang-name">İngilizce</span>
-                        <span class="lang-level">B2 Seviye</span>
-                    </div>
-                </section>
-            </div>
-
-            <!-- Right Column -->
-            <div class="column right-column slide-up-delay-2">
-                <!-- Projects -->
-                <section class="glass-panel section-block projects-section">
-                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> Seçili Projeler</h3>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h4 class="project-title"><a href="https://github.com/MahmutEmreNarol/stm32-flasher">STM32 Flasher</a></h4>
-                        </div>
-                        <div class="project-subtitle">Gömülü sistemler · STM32F407VG · ST-Link/SWD · USB DFU</div>
-                        <ul class="project-details">
-                            <li>STM32F407VG için Rust ve GTK4 ile geliştirilmiş, sektör yedekleme ve geri okuma doğrulaması içeren masaüstü ve komut satırı aracı.</li>
-                            <li>Donanım testinde LED firmware’i yazıldı ve etkilenen sektör doğrulandı. Orijinal program geri yüklendikten sonra 1 MiB flash içeriği ilk yedekle birebir eşleşti.</li>
-                            <li>Kod geliştirmede Codex ve Gemini kullanıldı. Proje deposunda donanım doğrulama kaydı ve yazılım testleri yer alıyor.</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h4 class="project-title"><a href="https://github.com/MahmutEmreNarol/framepipe">FramePipe</a></h4>
-                        </div>
-                        <div class="project-subtitle">C++ / CUDA · GPU görüntü ön işleme</div>
-                        <ul class="project-details">
-                            <li>RGB görüntüleri yeniden boyutlandıran, normalize eden ve CHW düzeninde tensöre dönüştüren CUDA prototipi.</li>
-                            <li>Birleştirilmiş ve iki kernel’li GPU yollarını karşılaştırdım. CPU referansı ve sınır testleriyle doğruluğu denetledim. Görüntü çözme, bellek aktarımı ve kernel süreleri ayrı ölçüldü.</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h4 class="project-title"><a href="https://github.com/MahmutEmreNarol/chess-research">Fil–At Takası Araştırması</a></h4>
-                        </div>
-                        <div class="project-subtitle">Python · Stockfish · Hesaplamalı satranç</div>
-                        <ul class="project-details">
-                            <li>842 kaynak maçtan çıkarılan 932 fil–at takasında, yasal hamle dizilerini ve Stockfish’e göre güçlü seçenekleri iki oyuncu için ayrı ayrı ölçtüm.</li>
-                            <li>Eşleşmiş 631 örnekte dört yarım hamlelik oyun ağacı medyanda %25,41 küçüldü. Araştırma protokolü, sonuçlar ve yeniden çalıştırma betikleri depoda.</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h4 class="project-title"><a href="https://github.com/MahmutEmreNarol/portfolyo-ai">PortfolyoAi</a></h4>
-                        </div>
-                        <div class="project-subtitle">Python · Zaman serisi veri hazırlama · Kronos fine-tune</div>
-                        <ul class="project-details">
-                            <li>78 hisseden 95.523 günlük kaydı hisse bazında hazırlayan veri hattı. Kronos tokenizer ve tahmin modeli ayrı aşamalarda ince ayarlandı.</li>
-                            <li>Katılım v2, baz modele göre getiri tahmin hatasını düşürdü. Basit referansları geçemediği için sonuç araştırma kapsamında raporlandı.</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h4 class="project-title"><a href="https://github.com/MahmutEmreNarol/eurosat-image-classification-dl">EuroSAT Uydu Görüntüsü Sınıflandırma</a></h4>
-                        </div>
-                        <div class="project-subtitle">Python · CNN · Transfer learning</div>
-                        <ul class="project-details">
-                            <li>Sentinel-2 görüntülerinden 10 arazi sınıfını tahmin etmek için ResNet50 ve VGG16 karşılaştırıldı. ResNet50 kısmi ince ayarında kayıtlı test doğruluğu %96,2.</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-header">
-                            <h4 class="project-title"><a href="https://github.com/MahmutEmreNarol/customer-analytics-ecommerce-ml">E-Ticaret Müşteri Analitiği</a></h4>
-                        </div>
-                        <div class="project-subtitle">Python · scikit-learn · Sınıflandırma ve regresyon</div>
-                        <ul class="project-details">
-                            <li>Müşteri kaybı ve müşteri yaşam boyu değeri için iki ayrı tahmin problemi üzerinde çalıştım.</li>
-                            <li>Lojistik regresyon, Random Forest ve HistGradientBoosting ile sınıflandırma modellerini, Ridge dahil üç yöntemle de regresyon modellerini karşılaştırdım.</li>
-                        </ul>
-                    </article>
-
-                </section>
-            </div>
+      <!-- Right Controls: Language Pill + Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <!-- Bilingual TR / EN Pill Switcher -->
+        <div role="group" aria-label="Language selector" class="inline-flex items-center p-0.5 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark">
+          <button
+            type="button"
+            id="lang-tr"
+            data-lang-btn="tr"
+            class="px-2.5 py-1.5 text-xs font-mono font-medium rounded-md transition-colors cursor-pointer"
+            aria-pressed="true"
+          >
+            TR
+          </button>
+          <button
+            type="button"
+            id="lang-en"
+            data-lang-btn="en"
+            class="px-2.5 py-1.5 text-xs font-mono font-medium rounded-md transition-colors cursor-pointer"
+            aria-pressed="false"
+          >
+            EN
+          </button>
         </div>
-    </div>
-</body>
 
+        <!-- Light / Dark Theme Toggle -->
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Temayı değiştir"
+          title="Temayı değiştir"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary hover:border-zinc-300 dark:hover:border-zinc-600 transition-colors cursor-pointer"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden dark:block w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="block dark:hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Navigation Strip -->
+    <nav aria-label="Mobile Navigation" class="md:hidden border-t border-hairline-light/70 dark:border-hairline-dark/70 px-4 py-1.5 flex items-center justify-between gap-1 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary">
+      <a href="#experience" data-i18n="nav.experience" class="px-2 py-1.5 rounded-md hover:text-ink-primary dark:hover:text-ink-darkPrimary transition-colors">Deneyim</a>
+      <a href="#projects" data-i18n="nav.projects" class="px-2 py-1.5 rounded-md hover:text-ink-primary dark:hover:text-ink-darkPrimary transition-colors">Projeler</a>
+      <a href="#education" data-i18n="nav.education" class="px-2 py-1.5 rounded-md hover:text-ink-primary dark:hover:text-ink-darkPrimary transition-colors">Eğitim</a>
+      <a href="#skills" data-i18n="nav.skills" class="px-2 py-1.5 rounded-md hover:text-ink-primary dark:hover:text-ink-darkPrimary transition-colors">Yetenekler</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 print:pt-0 print:pb-0">
+
+    <!-- HERO SECTION -->
+    <section aria-labelledby="hero-heading" class="reveal-item">
+      <!-- Subtle Status Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-xs font-mono text-ink-secondary dark:text-ink-darkSecondary mb-6 print-card-clean">
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50 no-print"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span data-i18n="hero.status">Konya, Türkiye · Gömülü &amp; Sistem Yazılımı</span>
+      </div>
+
+      <!-- Name & Subtitle -->
+      <h1 id="hero-heading" class="text-3xl sm:text-5xl font-bold tracking-tight text-ink-primary dark:text-ink-darkPrimary leading-[1.12]">
+        Mahmut Emre Narol
+      </h1>
+      <p data-i18n="hero.subtitle" class="mt-3 text-base sm:text-lg font-medium text-accent-light dark:text-accent-dark tracking-tight">
+        Bilgisayar &amp; Elektrik-Elektronik Mühendisliği (ÇAP) · Gömülü Sistemler, Linux ve GPU Hesaplama
+      </p>
+
+      <!-- Concise 3-Sentence Engineering Bio -->
+      <p data-i18n="hero.bio" class="mt-5 max-w-3xl text-[15px] sm:text-base leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+        KTO Karatay Üniversitesi'nde Bilgisayar Mühendisliği lisans ve Elektrik-Elektronik Mühendisliği çift anadal (ÇAP) öğrencisiyim. Donanım–yazılım sınırında çalışan düşük seviyeli sistemler, STM32 gömülü yazılım, Linux sistem programlama ve CUDA tabanlı GPU hesaplama üzerine yoğunlaşıyorum. Geliştirdiğim projelerde soyut iddialar yerine bit bazında doğrulama, CPU referans testleri ve ölçülebilir performans kıyaslamalarını merkeze alıyorum.
+      </p>
+
+      <!-- Action Buttons Row (No Phone Number Exposed) -->
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <!-- Primary GitHub Button -->
+        <a
+          href="https://github.com/MahmutEmreNarol"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink-primary dark:bg-ink-darkPrimary text-white dark:text-canvas-dark text-sm font-medium hover:opacity-90 transition-opacity print:border print:border-zinc-300 print:bg-white print:text-black"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+          <span class="hidden print:inline font-mono text-xs">(github.com/MahmutEmreNarol)</span>
+        </a>
+
+        <!-- Secondary Email + Copy Group -->
+        <div class="inline-flex items-stretch rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden print-card-clean">
+          <a
+            href="mailto:mahmutemrenarol@gmail.com"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-mono text-ink-primary dark:text-ink-darkPrimary hover:text-accent-light dark:hover:text-accent-dark transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0 text-ink-secondary dark:text-ink-darkSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span class="text-xs sm:text-sm">mahmutemrenarol@gmail.com</span>
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            aria-label="E-posta adresini kopyala"
+            title="E-posta adresini kopyala"
+            class="no-print inline-flex items-center justify-center px-3 border-l border-hairline-light dark:border-hairline-dark text-ink-secondary dark:text-ink-darkSecondary hover:text-accent-light dark:hover:text-accent-dark hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
+          >
+            <svg id="copy-icon-default" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <svg id="copy-icon-done" class="hidden w-4 h-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Subtle Print / PDF Ghost Button -->
+        <button
+          type="button"
+          id="print-btn"
+          class="no-print inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-transparent hover:border-hairline-light dark:hover:border-hairline-dark text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary hover:bg-surface-light dark:hover:bg-surface-dark transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span data-i18n="hero.print">PDF / Yazdır</span>
+        </button>
+      </div>
+
+      <!-- 4-Column Engineering Spec / Key Metrics Bar -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark divide-y sm:divide-y-0 sm:grid-rows-2 lg:grid-rows-1 overflow-hidden print-card-clean">
+        <div class="p-5 sm:border-b lg:border-b-0 sm:border-r border-hairline-light dark:border-hairline-dark">
+          <div class="font-mono text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+            5.85×
+          </div>
+          <p data-i18n="metrics.m1" class="mt-1.5 text-xs leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            FramePipe Fused CUDA Hızlanması (RTX 5070 Ti)
+          </p>
+        </div>
+
+        <div class="p-5 sm:border-b lg:border-b-0 lg:border-r border-hairline-light dark:border-hairline-dark">
+          <div class="font-mono text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+            1 MiB
+          </div>
+          <p data-i18n="metrics.m2" class="mt-1.5 text-xs leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            STM32F407VG Bit Bazında Flash Doğrulaması
+          </p>
+        </div>
+
+        <div class="p-5 sm:border-r border-hairline-light dark:border-hairline-dark">
+          <div class="font-mono text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+            3.35 / 4.00
+          </div>
+          <p data-i18n="metrics.m3" class="mt-1.5 text-xs leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            Bilgisayar Müh. GNO · EEM ÇAP · 3.60 Erasmus+
+          </p>
+        </div>
+
+        <div class="p-5">
+          <div class="font-mono text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+            842 GM
+          </div>
+          <p data-i18n="metrics.m4" class="mt-1.5 text-xs leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            Stockfish &amp; 4-Ply Perft Ampirik Analiz
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01 — DENEYİM VE PROGRAMLAR -->
+    <section id="experience" aria-labelledby="experience-heading" class="mt-20 sm:mt-24 scroll-mt-24 reveal-item">
+      <div class="flex items-baseline gap-3 pb-4 border-b border-hairline-light dark:border-hairline-dark">
+        <span class="font-mono text-xs font-semibold text-accent-light dark:text-accent-dark tracking-wider">01</span>
+        <h2 id="experience-heading" data-i18n="sec.experience" class="text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+          Deneyim ve Programlar
+        </h2>
+      </div>
+
+      <div class="mt-6 space-y-4">
+        <!-- Item 1: KAPSAM -->
+        <article class="relative rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700 print-card-clean">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 data-i18n="exp.kapsam.title" class="text-base sm:text-lg font-semibold text-ink-primary dark:text-ink-darkPrimary">
+                  KAPSAM Mesleki Gelişim Programı
+                </h3>
+                <span data-i18n="exp.kapsam.tag" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+                  Savunma Sanayii Programı
+                </span>
+              </div>
+              <p data-i18n="exp.kapsam.org" class="mt-0.5 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary">
+                Kapsül Teknoloji Platformu · Konya
+              </p>
+            </div>
+            <time data-i18n="exp.kapsam.date" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary shrink-0 sm:pt-1">
+              2026 – Devam Ediyor
+            </time>
+          </div>
+          <p data-i18n="exp.kapsam.desc" class="mt-3 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            Savunma sanayii ekosistemi, sistem mühendisliği disiplini ve ileri mühendislik uygulamalarına odaklanan seçici mesleki gelişim programı katılımcısı.
+          </p>
+        </article>
+
+        <!-- Item 2: Deva Yazılım -->
+        <article class="relative rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700 print-card-clean">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 data-i18n="exp.deva.title" class="text-base sm:text-lg font-semibold text-ink-primary dark:text-ink-darkPrimary">
+                  Yazılım Mühendisliği Stajyeri
+                </h3>
+                <span data-i18n="exp.deva.tag" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border border-hairline-light dark:border-hairline-dark text-ink-secondary dark:text-ink-darkSecondary">
+                  Zorunlu Yaz Stajı
+                </span>
+              </div>
+              <p data-i18n="exp.deva.org" class="mt-0.5 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary">
+                Deva Yazılım · Konya
+              </p>
+            </div>
+            <time data-i18n="exp.deva.date" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary shrink-0 sm:pt-1">
+              Ağustos 2026
+            </time>
+          </div>
+          <p data-i18n="exp.deva.desc" class="mt-3 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            20 iş günlük zorunlu mühendislik stajında Python, SQLite ve HTML kullanarak metin/cümle etiketleme ve CSV dışa aktarım iş akışını yöneten web aracı (staj_labeling_project) geliştirildi.
+          </p>
+          <div class="mt-3.5">
+            <a
+              href="https://github.com/MahmutEmreNarol/staj_labeling_project"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span data-i18n="common.viewRepo">Repoyu Gör →</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — SEÇİLİ PROJELER -->
+    <section id="projects" aria-labelledby="projects-heading" class="mt-20 sm:mt-24 scroll-mt-24 reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-4 border-b border-hairline-light dark:border-hairline-dark">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-xs font-semibold text-accent-light dark:text-accent-dark tracking-wider">02</span>
+          <h2 id="projects-heading" data-i18n="sec.projects" class="text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+            Seçili Projeler
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div role="tablist" aria-label="Proje kategorileri" class="no-print flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-filter="all"
+            data-i18n="filter.all"
+            class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          >
+            Tümü
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-filter="systems"
+            data-i18n="filter.systems"
+            class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          >
+            Sistem &amp; Gömülü
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-filter="gpu"
+            data-i18n="filter.gpu"
+            class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          >
+            GPU &amp; Araştırma
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-filter="ml"
+            data-i18n="filter.ml"
+            class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          >
+            Veri &amp; ML
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Card Project Grid -->
+      <div id="projects-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+        <!-- Project 1: FramePipe -->
+        <article data-category="gpu" class="project-card flex flex-col justify-between rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-0.5 print-card-clean">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="cat.gpu" class="font-mono text-[11px] uppercase tracking-wider text-ink-secondary dark:text-ink-darkSecondary">
+                GPU &amp; Araştırma
+              </span>
+              <span data-i18n="proj.framepipe.badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+                5.85× Hızlanma
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+              FramePipe
+            </h3>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">CUDA (C++)</span>
+              <span data-i18n="proj.framepipe.tech2" class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">GPU Görüntü Ön İşleme</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Profiling</span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <li data-i18n="proj.framepipe.b1">RGB görüntüleri yeniden boyutlandıran, normalize eden ve HWC'den CHW tensör düzenine dönüştüren CUDA ön işleme hattı.</li>
+              <li data-i18n="proj.framepipe.b2">Fused (birleştirilmiş) kernel mimarisi ile iki aşamalı GPU hattına kıyasla RTX 5070 Ti üzerinde 5.85× hızlanma sağlandı; decode, bellek aktarımı ve kernel yürütme süreleri ayrı profil edildi.</li>
+              <li data-i18n="proj.framepipe.b3">Sayısal doğruluk, CPU referans uygulaması ve sınır durum testleriyle doğrulandı.</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
+            <a
+              href="https://github.com/MahmutEmreNarol/framepipe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span>github.com/MahmutEmreNarol/framepipe</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: STM32 Flasher -->
+        <article data-category="systems" class="project-card flex flex-col justify-between rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-0.5 print-card-clean">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="cat.systems" class="font-mono text-[11px] uppercase tracking-wider text-ink-secondary dark:text-ink-darkSecondary">
+                Sistem &amp; Gömülü
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+                1 MiB Bit-Exact
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+              STM32 Flasher
+            </h3>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Rust</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">GTK4</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">STM32F407VG</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">ST-Link / SWD</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">USB DFU</span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <li data-i18n="proj.stm32.b1">STM32F407VG mikrodenetleyicisi için ST-Link/SWD ve USB DFU destekli, sektör yedekleme ve geri okuma doğrulamalı masaüstü ve CLI flash aracı.</li>
+              <li data-i18n="proj.stm32.b2">Gerçek donanım üzerinde LED firmware testiyle etkilenen sektörler doğrulandı; orijinal program geri yüklendiğinde 1 MiB flash belleğin ilk yedekle bit bazında birebir eşleştiği teyit edildi.</li>
+              <li data-i18n="proj.stm32.b3">Donanım doğrulama kayıtları ve otomatik yazılım testleri ile belgelendi.</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
+            <a
+              href="https://github.com/MahmutEmreNarol?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: Empirical Bishop-Knight Exchange Study -->
+        <article data-category="gpu" class="project-card flex flex-col justify-between rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-0.5 print-card-clean">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="cat.gpu" class="font-mono text-[11px] uppercase tracking-wider text-ink-secondary dark:text-ink-darkSecondary">
+                GPU &amp; Araştırma
+              </span>
+              <span data-i18n="proj.chess.badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+                842 GM Maçı · Yayına Hazırlanıyor
+              </span>
+            </div>
+
+            <h3 data-i18n="proj.chess.title" class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+              Fil–At Takası Ampirik Doğrulama Çalışması
+            </h3>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Python</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Stockfish</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">4-Ply Perft</span>
+              <span data-i18n="proj.chess.tech4" class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Bootstrap İstatistik</span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <li data-i18n="proj.chess.b1">TWIC Büyükusta oyunlarında 932 fil–at takası (770 bağımsız takas, 631 eşleştirilmiş kontrol) üzerinde fonksiyonel hamle alanı (25/50/100 CP) ve oyun ağacı daralmasını ölçen kıyaslama çalışması.</li>
+              <li data-i18n="proj.chess.b2">20.000 bootstrap örneklemesi ve 46 doğrulama testiyle yürütüldü; ortanca 4-ply Perft değişimi takaslarda %−25,41, kontrollerde %+1,85 ölçüldü; 50 CP avantaj eğimi 0.21 CP/hamle (p = 0.846) bulundu.</li>
+              <li data-i18n="proj.chess.b3">Derinlik kararlılığı (8–22 ply) incelendi; kod ve teknik rapor GitHub ve Zenodo yayınına hazırlanıyor.</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
+            <span data-i18n="proj.chess.footer" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">
+              GitHub &amp; Zenodo ön baskı hazırlığında
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 4: C Binary Telemetry Parser & Linux Systems -->
+        <article data-category="systems" class="project-card flex flex-col justify-between rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-0.5 print-card-clean">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="cat.systems" class="font-mono text-[11px] uppercase tracking-wider text-ink-secondary dark:text-ink-darkSecondary">
+                Sistem &amp; Gömülü
+              </span>
+              <span data-i18n="proj.cparser.badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+                Saf C · Düşük Seviye
+              </span>
+            </div>
+
+            <h3 data-i18n="proj.cparser.title" class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+              C Binary Telemetry Parser &amp; Linux Sistem Çalışmaları
+            </h3>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">C</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Packed Structs</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Bitwise Parsing</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">ELF / Linux Internals</span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <li data-i18n="proj.cparser.b1">Ham ikili telemetri dosyalarını (telemetri.bin) paketlenmiş yapılar (packed structs), bit maskeleme ve manuel heap yönetimiyle ayrıştıran sıfır bağımlılıklı C ayrıştırıcısı.</li>
+              <li data-i18n="proj.cparser.b2">Linux üzerinde derleyici araç zinciri, ELF ikili yapısı, linker/loader mimarisi ve bellek yerleşimi odaklı sistem programlama çalışması kapsamında geliştirildi.</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
+            <a
+              href="https://github.com/MahmutEmreNarol?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5: PortfolyoAi -->
+        <article data-category="ml" class="project-card flex flex-col justify-between rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-0.5 print-card-clean">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="cat.ml" class="font-mono text-[11px] uppercase tracking-wider text-ink-secondary dark:text-ink-darkSecondary">
+                Veri &amp; ML
+              </span>
+              <span data-i18n="proj.portfolyo.badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold border border-hairline-light dark:border-hairline-dark text-ink-secondary dark:text-ink-darkSecondary">
+                95.523 Günlük Kayıt
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+              PortfolyoAi
+            </h3>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Python</span>
+              <span data-i18n="proj.portfolyo.tech2" class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Zaman Serisi</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Kronos Fine-Tune</span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <li data-i18n="proj.portfolyo.b1">78 hisseden oluşan 95.523 günlük veriyi hisse bazında hazırlayan zaman serisi hattı ve iki aşamalı (tokenizer + tahmin modeli) Kronos ince ayar boru hattı.</li>
+              <li data-i18n="proj.portfolyo.b2">İnce ayar sonrası getiri tahmin hatası baz modele göre azaldı; ancak basit istatistiksel referansları (baseline) geçemediği için ürün iddiası yerine şeffaf araştırma bulgusu olarak raporlandı.</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
+            <a
+              href="https://github.com/MahmutEmreNarol?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 6: EuroSAT -->
+        <article data-category="ml" class="project-card flex flex-col justify-between rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-0.5 print-card-clean">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="cat.ml" class="font-mono text-[11px] uppercase tracking-wider text-ink-secondary dark:text-ink-darkSecondary">
+                Veri &amp; ML
+              </span>
+              <span data-i18n="proj.eurosat.badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+                %96,2 Doğruluk
+              </span>
+            </div>
+
+            <h3 data-i18n="proj.eurosat.title" class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+              EuroSAT Uydu Görüntüsü Sınıflandırma
+            </h3>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Python</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">PyTorch</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">ResNet50 / VGG16</span>
+              <span class="px-2 py-0.5 rounded-md border border-hairline-light dark:border-hairline-dark font-mono text-[11px] text-ink-secondary dark:text-ink-darkSecondary">Transfer Learning</span>
+            </div>
+
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+              <li data-i18n="proj.eurosat.b1">Erasmus+ döneminde Sentinel-2 uydu görüntülerinden 10 arazi sınıfını ayırt etmek üzere ResNet50 ve VGG16 mimarilerinin karşılaştırmalı transfer learning analizi.</li>
+              <li data-i18n="proj.eurosat.b2">Üst katmanların kademeli açıldığı kısmi ince ayar (partial fine-tuning) ile ResNet50 modelinde %96,2 test doğruluğu elde edildi.</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
+            <a
+              href="https://github.com/MahmutEmreNarol?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 03 — EĞİTİM VE SERTİFİKALAR -->
+    <section id="education" aria-labelledby="education-heading" class="mt-20 sm:mt-24 scroll-mt-24 reveal-item">
+      <div class="flex items-baseline gap-3 pb-4 border-b border-hairline-light dark:border-hairline-dark">
+        <span class="font-mono text-xs font-semibold text-accent-light dark:text-accent-dark tracking-wider">03</span>
+        <h2 id="education-heading" data-i18n="sec.education" class="text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+          Eğitim ve Sertifikalar
+        </h2>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Card 1: CS B.Sc. -->
+        <article class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 print-card-clean">
+          <div class="flex items-start justify-between gap-3">
+            <span data-i18n="edu.cs.date" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">
+              2023 – Devam Ediyor
+            </span>
+            <span data-i18n="edu.cs.gpa" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+              GNO: 3.35 / 4.00
+            </span>
+          </div>
+          <h3 data-i18n="edu.cs.title" class="mt-3 text-base font-semibold text-ink-primary dark:text-ink-darkPrimary">
+            Bilgisayar Mühendisliği (Lisans)
+          </h3>
+          <p class="mt-1 text-sm text-ink-secondary dark:text-ink-darkSecondary">
+            KTO Karatay Üniversitesi
+          </p>
+        </article>
+
+        <!-- Card 2: EE Double Major -->
+        <article class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 print-card-clean">
+          <div class="flex items-start justify-between gap-3">
+            <span data-i18n="edu.ee.date" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">
+              Devam Ediyor
+            </span>
+            <span data-i18n="edu.ee.tag" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold border border-hairline-light dark:border-hairline-dark text-ink-secondary dark:text-ink-darkSecondary">
+              Çift Anadal (ÇAP)
+            </span>
+          </div>
+          <h3 data-i18n="edu.ee.title" class="mt-3 text-base font-semibold text-ink-primary dark:text-ink-darkPrimary">
+            Elektrik-Elektronik Mühendisliği (Çift Anadal / ÇAP)
+          </h3>
+          <p class="mt-1 text-sm text-ink-secondary dark:text-ink-darkSecondary">
+            KTO Karatay Üniversitesi
+          </p>
+          <p data-i18n="edu.ee.desc" class="mt-2.5 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            Donanım, devre analizi ve gömülü sistem altyapısı.
+          </p>
+        </article>
+
+        <!-- Card 3: Erasmus+ UniMol -->
+        <article class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 print-card-clean">
+          <div class="flex items-start justify-between gap-3">
+            <span data-i18n="edu.unimol.date" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">
+              Eylül 2025 – Şubat 2026
+            </span>
+            <span data-i18n="edu.unimol.gpa" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark">
+              GNO: 3.60 / 4.00
+            </span>
+          </div>
+          <h3 data-i18n="edu.unimol.title" class="mt-3 text-base font-semibold text-ink-primary dark:text-ink-darkPrimary">
+            Erasmus+ Değişim Programı
+          </h3>
+          <p data-i18n="edu.unimol.org" class="mt-1 text-sm text-ink-secondary dark:text-ink-darkSecondary">
+            University of Molise (UniMol), İtalya
+          </p>
+          <p data-i18n="edu.unimol.desc" class="mt-2.5 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            Bilgisayar bilimleri, IoT, makine öğrenmesi ve derin öğrenme projeleri; İngilizce teknik sunumlar.
+          </p>
+        </article>
+
+        <!-- Card 4: University of Toronto (Coursera) -->
+        <article class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-6 print-card-clean">
+          <div class="flex items-start justify-between gap-3">
+            <span data-i18n="edu.uoft.date" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">
+              Mayıs 2026
+            </span>
+            <span data-i18n="edu.uoft.tag" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold border border-hairline-light dark:border-hairline-dark text-ink-secondary dark:text-ink-darkSecondary">
+              Sertifika
+            </span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold text-ink-primary dark:text-ink-darkPrimary">
+            Introduction to Self-Driving Cars
+          </h3>
+          <p class="mt-1 text-sm text-ink-secondary dark:text-ink-darkSecondary">
+            University of Toronto (Coursera)
+          </p>
+          <p data-i18n="edu.uoft.desc" class="mt-2.5 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+            Otonom araç kinematiği, sensör modelleri (LIDAR, IMU) ve kontrol temelleri sertifikası.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — TEKNİK YETKİNLİKLER -->
+    <section id="skills" aria-labelledby="skills-heading" class="mt-20 sm:mt-24 scroll-mt-24 reveal-item">
+      <div class="flex items-baseline gap-3 pb-4 border-b border-hairline-light dark:border-hairline-dark">
+        <span class="font-mono text-xs font-semibold text-accent-light dark:text-accent-dark tracking-wider">04</span>
+        <h2 id="skills-heading" data-i18n="sec.skills" class="text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary">
+          Teknik Yetkinlikler
+        </h2>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden print-card-clean">
+        <!-- Column 1: Programming -->
+        <div class="p-5 sm:p-6 border-b lg:border-b-0 sm:border-r border-hairline-light dark:border-hairline-dark">
+          <h3 data-i18n="skills.prog" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary">
+            Programlama
+          </h3>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">C</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Python</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Rust</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">CUDA (C++)</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">SQL</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Embedded & Systems -->
+        <div class="p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-hairline-light dark:border-hairline-dark">
+          <h3 data-i18n="skills.embedded" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary">
+            Gömülü &amp; Sistem
+          </h3>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">STM32F407</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ST-Link / SWD</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">USB DFU</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ESP32</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Linux (CachyOS)</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ELF &amp; Binary Analysis</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">CMake</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Git</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: AI & Autonomy -->
+        <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-hairline-light dark:border-hairline-dark">
+          <h3 data-i18n="skills.ai" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary">
+            Yapay Zekâ &amp; Otonomi
+          </h3>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">PyTorch</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">NumPy</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Pandas</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">scikit-learn</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ROS 2</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Gazebo</li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Languages -->
+        <div class="p-5 sm:p-6">
+          <h3 data-i18n="skills.lang" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary">
+            Yabancı Dil
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li class="flex items-center justify-between gap-2">
+              <span data-i18n="skills.lang.tr" class="text-ink-primary dark:text-ink-darkPrimary font-medium">Türkçe</span>
+              <span data-i18n="skills.lang.trLevel" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">Ana Dil</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 pt-2.5 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+              <span data-i18n="skills.lang.en" class="text-ink-primary dark:text-ink-darkPrimary font-medium">İngilizce</span>
+              <span class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">B2</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-secondary dark:text-ink-darkSecondary">
+      <p data-i18n="footer.copy" class="font-mono">
+        © 2026 Mahmut Emre Narol · Konya, Türkiye
+      </p>
+      <div class="no-print flex items-center gap-5 font-mono">
+        <a href="https://github.com/MahmutEmreNarol" target="_blank" rel="noopener noreferrer" class="hover:text-ink-primary dark:hover:text-ink-darkPrimary transition-colors">
+          GitHub
+        </a>
+        <a href="mailto:mahmutemrenarol@gmail.com" class="hover:text-ink-primary dark:hover:text-ink-darkPrimary transition-colors">
+          Email
+        </a>
+        <a href="#top" data-i18n="footer.top" class="hover:text-accent-light dark:hover:text-accent-dark transition-colors">
+          Yukarı Dön ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Copy Confirmation Toast -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark shadow-lg text-xs font-mono text-ink-primary dark:text-ink-darkPrimary"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+    <span id="toast-message">E-posta kopyalandı</span>
+  </div>
+
+  <!-- Application Logic: i18n, Theme, Project Filters, Clipboard & Reveal -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------
+         1. Complete Bilingual Dictionary (TR / EN)
+      --------------------------------------------------------------- */
+      var translations = {
+        tr: {
+          pageTitle: 'Mahmut Emre Narol — Gömülü & Sistem Yazılımı',
+          'nav.experience': 'Deneyim',
+          'nav.projects': 'Projeler',
+          'nav.education': 'Eğitim',
+          'nav.skills': 'Yetenekler',
+          'hero.status': 'Konya, Türkiye · Gömülü & Sistem Yazılımı',
+          'hero.subtitle': 'Bilgisayar & Elektrik-Elektronik Mühendisliği (ÇAP) · Gömülü Sistemler, Linux ve GPU Hesaplama',
+          'hero.bio': "KTO Karatay Üniversitesi'nde Bilgisayar Mühendisliği lisans ve Elektrik-Elektronik Mühendisliği çift anadal (ÇAP) öğrencisiyim. Donanım–yazılım sınırında çalışan düşük seviyeli sistemler, STM32 gömülü yazılım, Linux sistem programlama ve CUDA tabanlı GPU hesaplama üzerine yoğunlaşıyorum. Geliştirdiğim projelerde soyut iddialar yerine bit bazında doğrulama, CPU referans testleri ve ölçülebilir performans kıyaslamalarını merkeze alıyorum.",
+          'hero.print': 'PDF / Yazdır',
+          'metrics.m1': 'FramePipe Fused CUDA Hızlanması (RTX 5070 Ti)',
+          'metrics.m2': 'STM32F407VG Bit Bazında Flash Doğrulaması',
+          'metrics.m3': 'Bilgisayar Müh. GNO · EEM ÇAP · 3.60 Erasmus+',
+          'metrics.m4': 'Stockfish & 4-Ply Perft Ampirik Analiz',
+          'sec.experience': 'Deneyim ve Programlar',
+          'sec.projects': 'Seçili Projeler',
+          'sec.education': 'Eğitim ve Sertifikalar',
+          'sec.skills': 'Teknik Yetkinlikler',
+          'exp.kapsam.title': 'KAPSAM Mesleki Gelişim Programı',
+          'exp.kapsam.tag': 'Savunma Sanayii Programı',
+          'exp.kapsam.org': 'Kapsül Teknoloji Platformu · Konya',
+          'exp.kapsam.date': '2026 – Devam Ediyor',
+          'exp.kapsam.desc': 'Savunma sanayii ekosistemi, sistem mühendisliği disiplini ve ileri mühendislik uygulamalarına odaklanan seçici mesleki gelişim programı katılımcısı.',
+          'exp.deva.title': 'Yazılım Mühendisliği Stajyeri',
+          'exp.deva.tag': 'Zorunlu Yaz Stajı',
+          'exp.deva.org': 'Deva Yazılım · Konya',
+          'exp.deva.date': 'Ağustos 2026',
+          'exp.deva.desc': '20 iş günlük zorunlu mühendislik stajında Python, SQLite ve HTML kullanarak metin/cümle etiketleme ve CSV dışa aktarım iş akışını yöneten web aracı (staj_labeling_project) geliştirildi.',
+          'common.viewRepo': 'Repoyu Gör →',
+          'common.viewRepos': 'GitHub Repoları →',
+          'filter.all': 'Tümü',
+          'filter.systems': 'Sistem & Gömülü',
+          'filter.gpu': 'GPU & Araştırma',
+          'filter.ml': 'Veri & ML',
+          'cat.gpu': 'GPU & Araştırma',
+          'cat.systems': 'Sistem & Gömülü',
+          'cat.ml': 'Veri & ML',
+          'proj.framepipe.badge': '5.85× Hızlanma',
+          'proj.framepipe.tech2': 'GPU Görüntü Ön İşleme',
+          'proj.framepipe.b1': "RGB görüntüleri yeniden boyutlandıran, normalize eden ve HWC'den CHW tensör düzenine dönüştüren CUDA ön işleme hattı.",
+          'proj.framepipe.b2': 'Fused (birleştirilmiş) kernel mimarisi ile iki aşamalı GPU hattına kıyasla RTX 5070 Ti üzerinde 5.85× hızlanma sağlandı; decode, bellek aktarımı ve kernel yürütme süreleri ayrı profil edildi.',
+          'proj.framepipe.b3': 'Sayısal doğruluk, CPU referans uygulaması ve sınır durum testleriyle doğrulandı.',
+          'proj.stm32.b1': 'STM32F407VG mikrodenetleyicisi için ST-Link/SWD ve USB DFU destekli, sektör yedekleme ve geri okuma doğrulamalı masaüstü ve CLI flash aracı.',
+          'proj.stm32.b2': 'Gerçek donanım üzerinde LED firmware testiyle etkilenen sektörler doğrulandı; orijinal program geri yüklendiğinde 1 MiB flash belleğin ilk yedekle bit bazında birebir eşleştiği teyit edildi.',
+          'proj.stm32.b3': 'Donanım doğrulama kayıtları ve otomatik yazılım testleri ile belgelendi.',
+          'proj.chess.badge': '842 GM Maçı · Yayına Hazırlanıyor',
+          'proj.chess.title': 'Fil–At Takası Ampirik Doğrulama Çalışması',
+          'proj.chess.tech4': 'Bootstrap İstatistik',
+          'proj.chess.b1': 'TWIC Büyükusta oyunlarında 932 fil–at takası (770 bağımsız takas, 631 eşleştirilmiş kontrol) üzerinde fonksiyonel hamle alanı (25/50/100 CP) ve oyun ağacı daralmasını ölçen kıyaslama çalışması.',
+          'proj.chess.b2': '20.000 bootstrap örneklemesi ve 46 doğrulama testiyle yürütüldü; ortanca 4-ply Perft değişimi takaslarda %−25,41, kontrollerde %+1,85 ölçüldü; 50 CP avantaj eğimi 0.21 CP/hamle (p = 0.846) bulundu.',
+          'proj.chess.b3': 'Derinlik kararlılığı (8–22 ply) incelendi; kod ve teknik rapor GitHub ve Zenodo yayınına hazırlanıyor.',
+          'proj.chess.footer': 'GitHub & Zenodo ön baskı hazırlığında',
+          'proj.cparser.badge': 'Saf C · Düşük Seviye',
+          'proj.cparser.title': 'C Binary Telemetry Parser & Linux Sistem Çalışmaları',
+          'proj.cparser.b1': 'Ham ikili telemetri dosyalarını (telemetri.bin) paketlenmiş yapılar (packed structs), bit maskeleme ve manuel heap yönetimiyle ayrıştıran sıfır bağımlılıklı C ayrıştırıcısı.',
+          'proj.cparser.b2': 'Linux üzerinde derleyici araç zinciri, ELF ikili yapısı, linker/loader mimarisi ve bellek yerleşimi odaklı sistem programlama çalışması kapsamında geliştirildi.',
+          'proj.portfolyo.badge': '95.523 Günlük Kayıt',
+          'proj.portfolyo.tech2': 'Zaman Serisi',
+          'proj.portfolyo.b1': '78 hisseden oluşan 95.523 günlük veriyi hisse bazında hazırlayan zaman serisi hattı ve iki aşamalı (tokenizer + tahmin modeli) Kronos ince ayar boru hattı.',
+          'proj.portfolyo.b2': 'İnce ayar sonrası getiri tahmin hatası baz modele göre azaldı; ancak basit istatistiksel referansları (baseline) geçemediği için ürün iddiası yerine şeffaf araştırma bulgusu olarak raporlandı.',
+          'proj.eurosat.badge': '%96,2 Doğruluk',
+          'proj.eurosat.title': 'EuroSAT Uydu Görüntüsü Sınıflandırma',
+          'proj.eurosat.b1': 'Erasmus+ döneminde Sentinel-2 uydu görüntülerinden 10 arazi sınıfını ayırt etmek üzere ResNet50 ve VGG16 mimarilerinin karşılaştırmalı transfer learning analizi.',
+          'proj.eurosat.b2': 'Üst katmanların kademeli açıldığı kısmi ince ayar (partial fine-tuning) ile ResNet50 modelinde %96,2 test doğruluğu elde edildi.',
+          'edu.cs.date': '2023 – Devam Ediyor',
+          'edu.cs.gpa': 'GNO: 3.35 / 4.00',
+          'edu.cs.title': 'Bilgisayar Mühendisliği (Lisans)',
+          'edu.ee.date': 'Devam Ediyor',
+          'edu.ee.tag': 'Çift Anadal (ÇAP)',
+          'edu.ee.title': 'Elektrik-Elektronik Mühendisliği (Çift Anadal / ÇAP)',
+          'edu.ee.desc': 'Donanım, devre analizi ve gömülü sistem altyapısı.',
+          'edu.unimol.date': 'Eylül 2025 – Şubat 2026',
+          'edu.unimol.gpa': 'GNO: 3.60 / 4.00',
+          'edu.unimol.title': 'Erasmus+ Değişim Programı',
+          'edu.unimol.org': 'University of Molise (UniMol), İtalya',
+          'edu.unimol.desc': 'Bilgisayar bilimleri, IoT, makine öğrenmesi ve derin öğrenme projeleri; İngilizce teknik sunumlar.',
+          'edu.uoft.date': 'Mayıs 2026',
+          'edu.uoft.tag': 'Sertifika',
+          'edu.uoft.desc': 'Otonom araç kinematiği, sensör modelleri (LIDAR, IMU) ve kontrol temelleri sertifikası.',
+          'skills.prog': 'Programlama',
+          'skills.embedded': 'Gömülü & Sistem',
+          'skills.ai': 'Yapay Zekâ & Otonomi',
+          'skills.lang': 'Yabancı Dil',
+          'skills.lang.tr': 'Türkçe',
+          'skills.lang.trLevel': 'Ana Dil',
+          'skills.lang.en': 'İngilizce',
+          'footer.copy': '© 2026 Mahmut Emre Narol · Konya, Türkiye',
+          'footer.top': 'Yukarı Dön ↑',
+          toastCopied: 'E-posta kopyalandı',
+          ariaCopy: 'E-posta adresini kopyala',
+          ariaTheme: 'Temayı değiştir',
+        },
+        en: {
+          pageTitle: 'Mahmut Emre Narol — Embedded & Systems Software',
+          'nav.experience': 'Experience',
+          'nav.projects': 'Projects',
+          'nav.education': 'Education',
+          'nav.skills': 'Skills',
+          'hero.status': 'Konya, Turkey · Embedded & Systems Software',
+          'hero.subtitle': 'Computer & Electrical Engineering (Double Major) · Embedded Systems, Linux & GPU Computing',
+          'hero.bio': 'Undergraduate in Computer Engineering with a double major in Electrical & Electronics Engineering at KTO Karatay University. I focus on low-level systems at the hardware–software boundary, including STM32 embedded firmware, Linux systems programming, and CUDA GPU computing. Across my work, I prioritize bit-exact verification, CPU reference validation, and reproducible performance benchmarks.',
+          'hero.print': 'Print / PDF',
+          'metrics.m1': 'FramePipe Fused CUDA Speedup (RTX 5070 Ti)',
+          'metrics.m2': 'STM32F407VG Bit-Exact Flash Verification',
+          'metrics.m3': 'CS GPA · EE Double Major · 3.60 Erasmus+',
+          'metrics.m4': 'Stockfish & 4-Ply Perft Empirical Study',
+          'sec.experience': 'Experience & Programs',
+          'sec.projects': 'Selected Projects',
+          'sec.education': 'Education & Credentials',
+          'sec.skills': 'Technical Skills',
+          'exp.kapsam.title': 'KAPSAM Professional Development Program',
+          'exp.kapsam.tag': 'Defense Industry Program',
+          'exp.kapsam.org': 'Kapsül Technology Platform · Konya',
+          'exp.kapsam.date': '2026 – Present',
+          'exp.kapsam.desc': 'Selected participant in a defense-industry focused engineering and professional development program emphasizing systems engineering discipline.',
+          'exp.deva.title': 'Software Engineering Intern',
+          'exp.deva.tag': 'Summer Internship',
+          'exp.deva.org': 'Deva Yazılım · Konya',
+          'exp.deva.date': 'August 2026',
+          'exp.deva.desc': 'Developed a Python, SQLite, and HTML sentence annotation and CSV export tool (staj_labeling_project) during a 20-business-day compulsory engineering internship.',
+          'common.viewRepo': 'View Repo →',
+          'common.viewRepos': 'GitHub Repositories →',
+          'filter.all': 'All',
+          'filter.systems': 'Systems & Embedded',
+          'filter.gpu': 'GPU & Research',
+          'filter.ml': 'Data & ML',
+          'cat.gpu': 'GPU & Research',
+          'cat.systems': 'Systems & Embedded',
+          'cat.ml': 'Data & ML',
+          'proj.framepipe.badge': '5.85× Speedup',
+          'proj.framepipe.tech2': 'GPU Image Preprocessing',
+          'proj.framepipe.b1': 'CUDA image preprocessing pipeline performing RGB resize, normalization, and HWC-to-CHW tensor conversion.',
+          'proj.framepipe.b2': 'Achieved a 5.85× speedup over an unfused two-kernel GPU path on an RTX 5070 Ti via kernel fusion, profiling decode, host-device transfer, and kernel timings separately.',
+          'proj.framepipe.b3': 'Validated numerical accuracy against a CPU reference implementation and boundary test suite.',
+          'proj.stm32.b1': 'Desktop and CLI flashing tool for STM32F407VG over ST-Link/SWD and USB DFU with pre-write sector backup and readback verification.',
+          'proj.stm32.b2': 'Verified affected sectors on real hardware using a custom LED test firmware; restoring the original binary matched the initial 1 MiB flash backup bit-for-bit.',
+          'proj.stm32.b3': 'Shipped with hardware verification logs and automated software tests.',
+          'proj.chess.badge': '842 GM Games · Preprint Prep',
+          'proj.chess.title': 'Empirical Bishop–Knight Exchange Study',
+          'proj.chess.tech4': 'Bootstrap Stats',
+          'proj.chess.b1': 'Empirical benchmark across 842 TWIC Grandmaster games (932 exchanges; 770 independent, 631 matched controls) measuring functional move-space shifts (25/50/100 CP) and search-tree contraction.',
+          'proj.chess.b2': 'Supported by 20,000 bootstrap resamples and 46 passing tests; median 4-ply Perft shifted −25.41% vs +1.85% in controls, with a 0.21 CP/move slope (p = 0.846) on 10-ply evaluation.',
+          'proj.chess.b3': 'Depth-stability tested across depths 8–22; code and technical report preparing for GitHub and Zenodo publication.',
+          'proj.chess.footer': 'Preparing for GitHub & Zenodo release',
+          'proj.cparser.badge': 'Pure C · Low-Level',
+          'proj.cparser.title': 'C Binary Telemetry Parser & Linux Systems',
+          'proj.cparser.b1': 'Zero-dependency C parser decoding raw binary telemetry logs (telemetri.bin) via packed structs, bitwise masking, and explicit heap memory management.',
+          'proj.cparser.b2': 'Built as part of a structured Linux systems programming track covering toolchains, ELF binaries, linkers, loaders, and memory layout.',
+          'proj.portfolyo.badge': '95,523 Daily Records',
+          'proj.portfolyo.tech2': 'Time Series',
+          'proj.portfolyo.b1': 'Per-ticker time-series pipeline processing 95,523 daily records across 78 equities with two-stage Kronos tokenizer and forecasting fine-tuning.',
+          'proj.portfolyo.b2': 'Reduced return prediction error relative to the base model; transparently documented as a negative empirical finding after failing to outperform simple statistical baselines.',
+          'proj.eurosat.badge': '96.2% Accuracy',
+          'proj.eurosat.title': 'EuroSAT Satellite Image Classification',
+          'proj.eurosat.b1': 'Comparative transfer learning evaluation of ResNet50 and VGG16 across 10 Sentinel-2 land-use classes, developed during the Erasmus+ exchange in Italy.',
+          'proj.eurosat.b2': 'Achieved 96.2% test accuracy with ResNet50 using partial fine-tuning.',
+          'edu.cs.date': '2023 – Present',
+          'edu.cs.gpa': 'GPA: 3.35 / 4.00',
+          'edu.cs.title': 'Computer Engineering (B.Sc.)',
+          'edu.ee.date': 'Ongoing',
+          'edu.ee.tag': 'Double Major',
+          'edu.ee.title': 'Electrical & Electronics Engineering (Double Major)',
+          'edu.ee.desc': 'Hardware fundamentals, circuit analysis, and embedded systems foundation.',
+          'edu.unimol.date': 'Sep 2025 – Feb 2026',
+          'edu.unimol.gpa': 'GPA: 3.60 / 4.00',
+          'edu.unimol.title': 'Erasmus+ Exchange Semester',
+          'edu.unimol.org': 'University of Molise (UniMol), Italy',
+          'edu.unimol.desc': 'Computer science coursework with IoT, machine learning, and deep learning projects; technical presentations in English.',
+          'edu.uoft.date': 'May 2026',
+          'edu.uoft.tag': 'Certificate',
+          'edu.uoft.desc': 'Certificate covering autonomous vehicle kinematics, sensor models (LIDAR, IMU), and control fundamentals.',
+          'skills.prog': 'Programming',
+          'skills.embedded': 'Embedded & Systems',
+          'skills.ai': 'AI & Autonomy',
+          'skills.lang': 'Languages',
+          'skills.lang.tr': 'Turkish',
+          'skills.lang.trLevel': 'Native',
+          'skills.lang.en': 'English',
+          'footer.copy': '© 2026 Mahmut Emre Narol · Konya, Turkey',
+          'footer.top': 'Back to top ↑',
+          toastCopied: 'Email copied',
+          ariaCopy: 'Copy email address',
+          ariaTheme: 'Toggle theme',
+        },
+      };
+
+      var currentLang = 'tr';
+      var activeFilter = 'all';
+      var toastTimer = null;
+
+      /* ---------------------------------------------------------------
+         2. Safe localStorage Helpers
+      --------------------------------------------------------------- */
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Ignore storage quota or sandbox errors
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         3. Bilingual Switcher
+      --------------------------------------------------------------- */
+      function applyLanguage(lang) {
+        if (!translations[lang]) lang = 'tr';
+        currentLang = lang;
+        safeSet('men_portfolio_lang', lang);
+
+        document.documentElement.lang = lang;
+        var dict = translations[lang];
+        document.title = dict.pageTitle;
+
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            nodes[i].textContent = dict[key];
+          }
+        }
+
+        // Update control ARIA labels and tooltips
+        var copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn) {
+          copyBtn.setAttribute('aria-label', dict.ariaCopy);
+          copyBtn.setAttribute('title', dict.ariaCopy);
+        }
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-label', dict.ariaTheme);
+          themeBtn.setAttribute('title', dict.ariaTheme);
+        }
+
+        // Update TR/EN pill active styles
+        var langBtns = document.querySelectorAll('[data-lang-btn]');
+        for (var j = 0; j < langBtns.length; j++) {
+          var btn = langBtns[j];
+          var isSelected = btn.getAttribute('data-lang-btn') === lang;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            btn.className = 'px-2.5 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors cursor-pointer bg-ink-primary dark:bg-ink-darkPrimary text-white dark:text-canvas-dark';
+          } else {
+            btn.className = 'px-2.5 py-1.5 text-xs font-mono font-medium rounded-md transition-colors cursor-pointer text-ink-secondary dark:text-ink-darkSecondary hover:text-ink-primary dark:hover:text-ink-darkPrimary';
+          }
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         4. Theme Switcher (Light default + Instant Dark toggle)
+      --------------------------------------------------------------- */
+      function toggleTheme() {
+        var root = document.documentElement;
+        var isDark = root.classList.toggle('dark');
+        safeSet('men_portfolio_theme', isDark ? 'dark' : 'light');
+      }
+
+      /* ---------------------------------------------------------------
+         5. Project Category Filter
+      --------------------------------------------------------------- */
+      function applyFilter(category) {
+        activeFilter = category;
+        var pills = document.querySelectorAll('.filter-pill');
+        for (var i = 0; i < pills.length; i++) {
+          var pill = pills[i];
+          var isSelected = pill.getAttribute('data-filter') === category;
+          pill.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            pill.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer bg-ink-primary dark:bg-ink-darkPrimary text-white dark:text-canvas-dark border border-transparent';
+          } else {
+            pill.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer bg-surface-light dark:bg-surface-dark text-ink-secondary dark:text-ink-darkSecondary border border-hairline-light dark:border-hairline-dark hover:text-ink-primary dark:hover:text-ink-darkPrimary hover:border-zinc-300 dark:hover:border-zinc-600';
+          }
+        }
+
+        var cards = document.querySelectorAll('.project-card');
+        for (var j = 0; j < cards.length; j++) {
+          var card = cards[j];
+          var cardCat = card.getAttribute('data-category');
+          if (category === 'all' || cardCat === category) {
+            card.classList.remove('hidden');
+            card.classList.add('flex');
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('flex');
+          }
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         6. Copy Email to Clipboard (iFrame-safe execCommand) + Toast
+      --------------------------------------------------------------- */
+      function showToast(message) {
+        var toast = document.getElementById('toast');
+        var toastMsg = document.getElementById('toast-message');
+        if (!toast || !toastMsg) return;
+
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) {
+          window.clearTimeout(toastTimer);
+        }
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      function copyEmail() {
+        var email = 'mahmutemrenarol@gmail.com';
+        var copied = false;
+        try {
+          var tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.top = '-9999px';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, email.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (copied) {
+          var iconDefault = document.getElementById('copy-icon-default');
+          var iconDone = document.getElementById('copy-icon-done');
+          if (iconDefault && iconDone) {
+            iconDefault.classList.add('hidden');
+            iconDone.classList.remove('hidden');
+            window.setTimeout(function () {
+              iconDone.classList.add('hidden');
+              iconDefault.classList.remove('hidden');
+            }, 1800);
+          }
+          showToast(translations[currentLang].toastCopied);
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         7. Scroll-Reveal via IntersectionObserver
+      --------------------------------------------------------------- */
+      function initReveal() {
+        var items = document.querySelectorAll('.reveal-item');
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          for (var i = 0; i < items.length; i++) {
+            items[i].classList.add('is-visible');
+          }
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries, obs) {
+            for (var k = 0; k < entries.length; k++) {
+              if (entries[k].isIntersecting) {
+                entries[k].target.classList.add('is-visible');
+                obs.unobserve(entries[k].target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        );
+
+        for (var j = 0; j < items.length; j++) {
+          observer.observe(items[j]);
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         8. Event Wiring on DOM Ready
+      --------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        // Initialize saved language (defaults to Turkish)
+        var savedLang = safeGet('men_portfolio_lang');
+        applyLanguage(savedLang === 'en' ? 'en' : 'tr');
+
+        // Initialize project filter
+        applyFilter('all');
+
+        // Language toggle listeners
+        var langBtns = document.querySelectorAll('[data-lang-btn]');
+        for (var i = 0; i < langBtns.length; i++) {
+          langBtns[i].addEventListener('click', function (e) {
+            applyLanguage(e.currentTarget.getAttribute('data-lang-btn'));
+          });
+        }
+
+        // Theme toggle listener
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', toggleTheme);
+        }
+
+        // Filter pill listeners
+        var pills = document.querySelectorAll('.filter-pill');
+        for (var j = 0; j < pills.length; j++) {
+          pills[j].addEventListener('click', function (e) {
+            applyFilter(e.currentTarget.getAttribute('data-filter'));
+          });
+        }
+
+        // Copy email listener
+        var copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', copyEmail);
+        }
+
+        // Print / PDF listener
+        var printBtn = document.getElementById('print-btn');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        // Scroll reveal
+        initReveal();
+      });
+    })();
+  </script>
+</body>
 </html>
