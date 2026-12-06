@@ -363,6 +363,17 @@ header::before {
     gap: 0.5rem;
 }
 
+.project-title a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.project-title a:hover,
+.project-title a:focus-visible {
+    color: var(--primary);
+}
+
 .project-badge {
     font-size: 0.7rem;
     padding: 0.2rem 0.5rem;
