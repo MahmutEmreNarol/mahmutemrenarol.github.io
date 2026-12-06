@@ -272,7 +272,7 @@
       <!-- Eyebrow Badge -->
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-xs font-mono text-ink-secondary dark:text-ink-darkSecondary mb-6 print-card-clean">
         <span class="w-1.5 h-1.5 rounded-full bg-accent-light dark:bg-accent-dark" aria-hidden="true"></span>
-        <span data-i18n="hero.eyebrow">Konya, Türkiye · Bilgisayar Sistemleri &amp; Gömülü Yazılım</span>
+        <span data-i18n="hero.eyebrow">Konya, Türkiye · Gömülü &amp; Sistem Yazılımı</span>
       </div>
 
       <!-- Name & Subtitle -->
@@ -280,12 +280,12 @@
         Mahmut Emre Narol
       </h1>
       <p data-i18n="hero.subtitle" class="mt-3 text-base sm:text-lg font-medium text-accent-light dark:text-accent-dark tracking-tight">
-        Bilgisayar &amp; Elektrik-Elektronik Mühendisliği (ÇAP) · Düşük Seviyeli Sistem Yazılımı, Linux ve Gömülü Sistemler
+        Bilgisayar &amp; Elektrik-Elektronik Mühendisliği (ÇAP) · Düşük Seviyeli Sistemler, Gömülü Yazılım ve AI Destekli Mühendislik
       </p>
 
       <!-- Focused Bio Paragraph -->
       <p data-i18n="hero.bio" class="mt-5 max-w-3xl text-[15px] sm:text-base leading-relaxed text-ink-secondary dark:text-ink-darkSecondary print-text-muted">
-        KTO Karatay Üniversitesi'nde Bilgisayar Mühendisliği lisans ve Elektrik-Elektronik Mühendisliği çift anadal (ÇAP) öğrencisiyim. Düşük seviyeli sistem yazılımı, Linux iç yapısı, C programlama ve STM32/ESP32 tabanlı gömülü sistemler üzerine çalışıyorum. Donanım–yazılım sınırını doğrudan anlamayı, bellek ve sistem davranışlarını ölçülebilir testler ve bit bazında doğrulamayla kanıtlamayı merkeze alıyorum.
+        KTO Karatay Üniversitesi'nde Bilgisayar Mühendisliği lisans ve Elektrik-Elektronik Mühendisliği çift anadal (ÇAP) öğrencisiyim. Düşük seviyeli bilgisayar sistemleri, C/Linux yazılımı ve STM32/ESP32 tabanlı gömülü sistemler üzerine çalışıyorum. Üretken yapay zekâ araçlarını ve AI kodlama ajanlarını mimari yönlendirme, geliştirme ve doğrulama iş akışlarına yetkin biçimde entegre ediyor; her projeyi bit bazında donanım doğrulaması, CPU referans testleri ve ölçülebilir profilleme ile temellendiriyorum.
       </p>
 
       <!-- Action Buttons Row (No phone number exposed anywhere) -->
@@ -321,7 +321,7 @@
 
         <!-- GitHub Link -->
         <a
-          href="https://github.com/MahmutEmreNarol"
+          href="https://github.com/MahmutEmreNarol?tab=repositories"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink-primary dark:bg-ink-darkPrimary text-white dark:text-canvas-dark text-sm font-medium hover:opacity-90 transition-opacity print-card-clean print-text-dark"
@@ -520,7 +520,7 @@
             <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600 print-text-muted">
               <li data-i18n="proj.stm32.b1">STM32F407VG mikrodenetleyicisi için ST-Link/SWD ve USB DFU destekli, sektör yedekleme ve geri okuma doğrulamalı masaüstü ve CLI flash aracı.</li>
               <li data-i18n="proj.stm32.b2">Gerçek donanım üzerinde LED firmware testiyle etkilenen sektörler doğrulandı; orijinal program geri yüklendiğinde 1 MiB flash belleğin ilk yedekle bit bazında birebir eşleştiği teyit edildi.</li>
-              <li data-i18n="proj.stm32.b3">Donanım doğrulama kayıtları ve otomatik yazılım testleri ile belgelendi.</li>
+              <li data-i18n="proj.stm32.b3">Mimari tasarım, protokol kontrolü ve donanım doğrulaması tam denetim altında yürütülerek AI destekli mühendislik iş akışları ve otomatik yazılım testleriyle geliştirildi.</li>
             </ul>
           </div>
 
@@ -531,7 +531,8 @@
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
             >
-              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -560,7 +561,7 @@
             </div>
 
             <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600 print-text-muted">
-              <li data-i18n="proj.cparser.b1">Ham ikili telemetri dosyalarını (telemetri.bin) paketlenmiş yapılar (packed structs), bit maskeleme ve manuel heap yönetimiyle ayrıştıran sıfır bağımlılıklı C ayrıştırıcısı.</li>
+              <li data-i18n="proj.cparser.b1">Ham ikili telemetri dosyalarını (telemetri.bin) paketlenmiş yapılar (packed structs) ve bit maskeleme ile ayrıştıran sıfır bağımlılıklı C ayrıştırıcısı.</li>
               <li data-i18n="proj.cparser.b2">Linux üzerinde derleyici araç zinciri, ELF ikili yapısı, linker/loader mimarisi ve bellek yerleşimi odaklı sistem programlama çalışması kapsamında geliştirildi.</li>
             </ul>
           </div>
@@ -572,7 +573,8 @@
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
             >
-              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -590,14 +592,7 @@
             </div>
 
             <h3 class="mt-3 text-lg font-semibold tracking-tight text-ink-primary dark:text-ink-darkPrimary print-text-dark">
-              <a
-                href="https://github.com/MahmutEmreNarol/framepipe"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-accent-light dark:hover:text-accent-dark transition-colors"
-              >
-                FramePipe
-              </a>
+              FramePipe
             </h3>
 
             <div class="mt-2.5 flex flex-wrap gap-1.5">
@@ -616,13 +611,13 @@
 
           <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
             <a
-              href="https://github.com/MahmutEmreNarol/framepipe"
+              href="https://github.com/MahmutEmreNarol?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
             >
-              <span>github.com/MahmutEmreNarol/framepipe</span>
-              <span aria-hidden="true">→</span>
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -653,14 +648,20 @@
             <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary list-disc pl-4 marker:text-zinc-400 dark:marker:text-zinc-600 print-text-muted">
               <li data-i18n="proj.chess.b1">TWIC Büyükusta oyunlarında 932 fil–at takası (770 bağımsız takas, 631 eşleştirilmiş kontrol) üzerinde fonksiyonel hamle alanı (25/50/100 CP) ve oyun ağacı daralmasını ölçen kıyaslama çalışması.</li>
               <li data-i18n="proj.chess.b2">20.000 bootstrap örneklemesi ve 46 doğrulama testiyle yürütüldü; ortanca 4-ply Perft değişimi takaslarda %−25,41, kontrollerde %+1,85 ölçüldü; 50 CP avantaj eğimi 0.21 CP/hamle (p = 0.846) bulundu.</li>
-              <li data-i18n="proj.chess.b3">Stockfish arama derinliğinin (8–22 ply) ölçülen hamle seçeneklerine etkisi incelendi.</li>
+              <li data-i18n="proj.chess.b3">Analiz kodu, doğrulama testleri ve veri işleme betikleri doğrudan GitHub üzerinden erişilebilirdir.</li>
             </ul>
           </div>
 
           <div class="mt-5 pt-4 border-t border-hairline-light/70 dark:border-hairline-dark/70 flex items-center justify-between">
-            <span data-i18n="proj.chess.footer" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary">
-              GitHub &amp; Zenodo ön baskı hazırlığında
-            </span>
+            <a
+              href="https://github.com/MahmutEmreNarol?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
+            >
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
 
@@ -699,7 +700,8 @@
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
             >
-              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -740,7 +742,8 @@
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light dark:text-accent-dark hover:underline underline-offset-4"
             >
-              <span data-i18n="common.viewRepos">GitHub Repoları →</span>
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -864,7 +867,7 @@
           </ul>
         </div>
 
-        <!-- Column 2: Embedded & Systems -->
+        <!-- Column 2: Embedded & Systems (Linux only, no CachyOS) -->
         <div class="p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-hairline-light dark:border-hairline-dark">
           <h3 data-i18n="skills.embedded" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary print-text-dark">
             Gömülü &amp; Sistem
@@ -874,44 +877,56 @@
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ST-Link / SWD</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">USB DFU</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ESP32</li>
-            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Linux (CachyOS)</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Linux</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ELF &amp; Binary Analysis</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">CMake</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Git</li>
           </ul>
         </div>
 
-        <!-- Column 3: Compute, Data & Autonomy -->
+        <!-- Column 3: AI-Assisted Engineering (No rapid prototyping) -->
         <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-hairline-light dark:border-hairline-dark">
+          <h3 data-i18n="skills.ai" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary print-text-dark">
+            AI Destekli Mühendislik
+          </h3>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            <li data-i18n="skills.ai.t1" class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Üretken Yapay Zekâ Araçları</li>
+            <li data-i18n="skills.ai.t2" class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">AI Kodlama Ajanları</li>
+            <li data-i18n="skills.ai.t3" class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Mimari Yönlendirme &amp; Doğrulama</li>
+            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Cursor / Claude Code / Codex / Gemini / GitHub Copilot</li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Data & Compute (No ROS 2 or Gazebo) -->
+        <div class="p-5 sm:p-6">
           <h3 data-i18n="skills.compute" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary print-text-dark">
-            Hesaplama, Veri &amp; Otonomi
+            Veri &amp; Hesaplama
           </h3>
           <ul class="mt-4 flex flex-wrap gap-1.5">
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">PyTorch</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">NumPy</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Pandas</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">scikit-learn</li>
-            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">ROS 2</li>
-            <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">Gazebo</li>
             <li class="px-2.5 py-1 rounded-lg border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark font-mono text-xs text-ink-primary dark:text-ink-darkPrimary">CUDA</li>
           </ul>
         </div>
+      </div>
 
-        <!-- Column 4: Languages -->
-        <div class="p-5 sm:p-6">
-          <h3 data-i18n="skills.lang" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary print-text-dark">
-            Yabancı Dil
-          </h3>
-          <ul class="mt-4 space-y-2.5 text-sm">
-            <li class="flex items-center justify-between gap-2">
-              <span data-i18n="skills.lang.tr" class="text-ink-primary dark:text-ink-darkPrimary font-medium print-text-dark">Türkçe</span>
-              <span data-i18n="skills.lang.trLevel" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary print-text-muted">Ana Dil</span>
-            </li>
-            <li class="flex items-center justify-between gap-2 pt-2.5 border-t border-hairline-light/70 dark:border-hairline-dark/70">
-              <span data-i18n="skills.lang.en" class="text-ink-primary dark:text-ink-darkPrimary font-medium print-text-dark">İngilizce</span>
-              <span class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary print-text-muted">B2</span>
-            </li>
-          </ul>
+      <!-- Horizontal Languages Bar -->
+      <div class="mt-4 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 print-card-clean">
+        <h3 data-i18n="skills.lang" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary dark:text-ink-darkPrimary print-text-dark">
+          Yabancı Dil
+        </h3>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
+          <div class="flex items-center gap-2">
+            <span data-i18n="skills.lang.tr" class="text-ink-primary dark:text-ink-darkPrimary font-medium print-text-dark">Türkçe</span>
+            <span data-i18n="skills.lang.trLevel" class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary print-text-muted">Ana Dil</span>
+          </div>
+          <span class="hidden sm:inline text-hairline-light dark:text-hairline-dark" aria-hidden="true">|</span>
+          <div class="flex items-center gap-2">
+            <span data-i18n="skills.lang.en" class="text-ink-primary dark:text-ink-darkPrimary font-medium print-text-dark">İngilizce</span>
+            <span class="font-mono text-xs text-ink-secondary dark:text-ink-darkSecondary print-text-muted">B2</span>
+          </div>
         </div>
       </div>
     </section>
@@ -967,9 +982,9 @@
           'nav.projects': 'Projeler',
           'nav.education': 'Eğitim',
           'nav.skills': 'Yetkinlikler',
-          'hero.eyebrow': 'Konya, Türkiye · Bilgisayar Sistemleri & Gömülü Yazılım',
-          'hero.subtitle': 'Bilgisayar & Elektrik-Elektronik Mühendisliği (ÇAP) · Düşük Seviyeli Sistem Yazılımı, Linux ve Gömülü Sistemler',
-          'hero.bio': "KTO Karatay Üniversitesi'nde Bilgisayar Mühendisliği lisans ve Elektrik-Elektronik Mühendisliği çift anadal (ÇAP) öğrencisiyim. Düşük seviyeli sistem yazılımı, Linux iç yapısı, C programlama ve STM32/ESP32 tabanlı gömülü sistemler üzerine çalışıyorum. Donanım–yazılım sınırını doğrudan anlamayı, bellek ve sistem davranışlarını ölçülebilir testler ve bit bazında doğrulamayla kanıtlamayı merkeze alıyorum.",
+          'hero.eyebrow': 'Konya, Türkiye · Gömülü & Sistem Yazılımı',
+          'hero.subtitle': 'Bilgisayar & Elektrik-Elektronik Mühendisliği (ÇAP) · Düşük Seviyeli Sistemler, Gömülü Yazılım ve AI Destekli Mühendislik',
+          'hero.bio': "KTO Karatay Üniversitesi'nde Bilgisayar Mühendisliği lisans ve Elektrik-Elektronik Mühendisliği çift anadal (ÇAP) öğrencisiyim. Düşük seviyeli bilgisayar sistemleri, C/Linux yazılımı ve STM32/ESP32 tabanlı gömülü sistemler üzerine çalışıyorum. Üretken yapay zekâ araçlarını ve AI kodlama ajanlarını mimari yönlendirme, geliştirme ve doğrulama iş akışlarına yetkin biçimde entegre ediyor; her projeyi bit bazında donanım doğrulaması, CPU referans testleri ve ölçülebilir profilleme ile temellendiriyorum.",
           'hero.print': 'PDF / Yazdır',
           'sec.experience': 'Deneyim ve Programlar',
           'sec.projects': 'Seçili Projeler',
@@ -983,7 +998,6 @@
           'exp.deva.badge': 'Zorunlu Yaz Stajı',
           'exp.deva.date': 'Ağustos 2026',
           'exp.deva.desc': '20 iş günlük zorunlu mühendislik stajında Python, SQLite ve HTML kullanarak metin/cümle etiketleme ve CSV dışa aktarım iş akışını yöneten web aracı (staj_labeling_project) geliştirildi.',
-          'common.viewRepos': 'GitHub Repoları →',
           'filter.all': 'Tümü',
           'filter.systems': 'Sistem & Gömülü',
           'filter.perf': 'Performans & Araştırma',
@@ -993,9 +1007,9 @@
           'cat.ml': 'Veri & ML',
           'proj.stm32.b1': 'STM32F407VG mikrodenetleyicisi için ST-Link/SWD ve USB DFU destekli, sektör yedekleme ve geri okuma doğrulamalı masaüstü ve CLI flash aracı.',
           'proj.stm32.b2': 'Gerçek donanım üzerinde LED firmware testiyle etkilenen sektörler doğrulandı; orijinal program geri yüklendiğinde 1 MiB flash belleğin ilk yedekle bit bazında birebir eşleştiği teyit edildi.',
-          'proj.stm32.b3': 'Donanım doğrulama kayıtları ve otomatik yazılım testleri ile belgelendi.',
+          'proj.stm32.b3': 'Mimari tasarım, protokol kontrolü ve donanım doğrulaması tam denetim altında yürütülerek AI destekli mühendislik iş akışları ve otomatik yazılım testleriyle geliştirildi.',
           'proj.cparser.title': 'C Binary Telemetry Parser & Linux Sistem Çalışmaları',
-          'proj.cparser.b1': 'Ham ikili telemetri dosyalarını (telemetri.bin) paketlenmiş yapılar (packed structs), bit maskeleme ve manuel heap yönetimiyle ayrıştıran sıfır bağımlılıklı C ayrıştırıcısı.',
+          'proj.cparser.b1': 'Ham ikili telemetri dosyalarını (telemetri.bin) paketlenmiş yapılar (packed structs) ve bit maskeleme ile ayrıştıran sıfır bağımlılıklı C ayrıştırıcısı.',
           'proj.cparser.b2': 'Linux üzerinde derleyici araç zinciri, ELF ikili yapısı, linker/loader mimarisi ve bellek yerleşimi odaklı sistem programlama çalışması kapsamında geliştirildi.',
           'proj.framepipe.badge': 'Bellek Düzeni & Profilleme',
           'proj.framepipe.tag2': 'Bellek Düzeni',
@@ -1009,8 +1023,7 @@
           'proj.chess.tag4': 'Bootstrap İstatistik',
           'proj.chess.b1': 'TWIC Büyükusta oyunlarında 932 fil–at takası (770 bağımsız takas, 631 eşleştirilmiş kontrol) üzerinde fonksiyonel hamle alanı (25/50/100 CP) ve oyun ağacı daralmasını ölçen kıyaslama çalışması.',
           'proj.chess.b2': '20.000 bootstrap örneklemesi ve 46 doğrulama testiyle yürütüldü; ortanca 4-ply Perft değişimi takaslarda %−25,41, kontrollerde %+1,85 ölçüldü; 50 CP avantaj eğimi 0.21 CP/hamle (p = 0.846) bulundu.',
-          'proj.chess.b3': 'Stockfish arama derinliğinin (8–22 ply) ölçülen hamle seçeneklerine etkisi incelendi.',
-          'proj.chess.footer': 'GitHub & Zenodo ön baskı hazırlığında',
+          'proj.chess.b3': 'Analiz kodu, doğrulama testleri ve veri işleme betikleri doğrudan GitHub üzerinden erişilebilirdir.',
           'proj.portfolyo.badge': '95.523 Günlük Kayıt',
           'proj.portfolyo.tag2': 'Zaman Serisi',
           'proj.portfolyo.b1': '78 hisseden oluşan 95.523 günlük veriyi hisse bazında hazırlayan zaman serisi hattı ve iki aşamalı (tokenizer + tahmin modeli) Kronos ince ayar boru hattı.',
@@ -1036,7 +1049,11 @@
           'edu.uoft.note': 'Otonom araç kinematiği, sensör modelleri (LIDAR, IMU) ve kontrol temelleri sertifikası.',
           'skills.prog': 'Programlama',
           'skills.embedded': 'Gömülü & Sistem',
-          'skills.compute': 'Hesaplama, Veri & Otonomi',
+          'skills.ai': 'AI Destekli Mühendislik',
+          'skills.ai.t1': 'Üretken Yapay Zekâ Araçları',
+          'skills.ai.t2': 'AI Kodlama Ajanları',
+          'skills.ai.t3': 'Mimari Yönlendirme & Doğrulama',
+          'skills.compute': 'Veri & Hesaplama',
           'skills.lang': 'Yabancı Dil',
           'skills.lang.tr': 'Türkçe',
           'skills.lang.trLevel': 'Ana Dil',
@@ -1054,9 +1071,9 @@
           'nav.projects': 'Projects',
           'nav.education': 'Education',
           'nav.skills': 'Skills',
-          'hero.eyebrow': 'Konya, Turkey · Computer Systems & Embedded Software',
-          'hero.subtitle': 'Computer & Electrical-Electronics Engineering (Double Major) · Low-Level Systems Software, Linux & Embedded Systems',
-          'hero.bio': 'Undergraduate student in Computer Engineering with a double major in Electrical and Electronics Engineering at KTO Karatay University. I focus on low-level systems software, Linux internals, C programming, and STM32/ESP32 embedded systems. My work centers on understanding the hardware–software boundary and verifying memory and system behavior through measurable benchmarks and bit-level validation.',
+          'hero.eyebrow': 'Konya, Turkey · Embedded & Systems Software',
+          'hero.subtitle': 'Computer & Electrical-Electronics Engineering (Double Major) · Low-Level Systems, Embedded Software & AI-Assisted Engineering',
+          'hero.bio': 'Undergraduate student in Computer Engineering with a double major in Electrical and Electronics Engineering at KTO Karatay University, focusing on low-level computer systems, C/Linux software, and STM32/ESP32 embedded development. I proficiently integrate generative AI tools and AI coding agents into architectural guidance, implementation, and verification workflows, grounding every project in bit-exact hardware validation, CPU reference tests, and measurable profiling.',
           'hero.print': 'PDF / Print',
           'sec.experience': 'Experience & Programs',
           'sec.projects': 'Selected Projects',
@@ -1070,7 +1087,6 @@
           'exp.deva.badge': 'Summer Internship',
           'exp.deva.date': 'August 2026',
           'exp.deva.desc': 'Developed a Python, SQLite, and HTML web tool (staj_labeling_project) managing sentence annotation and CSV export workflows during a 20-business-day compulsory engineering internship.',
-          'common.viewRepos': 'GitHub Repositories →',
           'filter.all': 'All',
           'filter.systems': 'Systems & Embedded',
           'filter.perf': 'Performance & Research',
@@ -1080,9 +1096,9 @@
           'cat.ml': 'Data & ML',
           'proj.stm32.b1': 'Desktop and CLI flashing tool for STM32F407VG supporting ST-Link/SWD and USB DFU, featuring sector backup and read-back verification.',
           'proj.stm32.b2': 'Verified affected sectors on real hardware via an LED firmware test; restoring the original image confirmed a bit-exact match across the full 1 MiB flash memory.',
-          'proj.stm32.b3': 'Documented with hardware verification logs and automated software tests.',
+          'proj.stm32.b3': 'Built using AI-assisted engineering workflows and automated software tests under full architectural, protocol, and hardware verification control.',
           'proj.cparser.title': 'C Binary Telemetry Parser & Linux Systems Labs',
-          'proj.cparser.b1': 'Zero-dependency C parser decoding raw binary telemetry files (telemetri.bin) using packed structs, bitwise masking, and manual heap management.',
+          'proj.cparser.b1': 'Zero-dependency C parser decoding raw binary telemetry files (telemetri.bin) using packed structs and bitwise masking.',
           'proj.cparser.b2': 'Built as part of a Linux systems programming track focused on compiler toolchains, ELF binary layout, linker/loader architecture, and memory representation.',
           'proj.framepipe.badge': 'Memory Layout & Profiling',
           'proj.framepipe.tag2': 'Memory Layout',
@@ -1096,8 +1112,7 @@
           'proj.chess.tag4': 'Bootstrap Statistics',
           'proj.chess.b1': 'Benchmark study analyzing functional move-space shifts (25/50/100 CP thresholds) and game-tree contraction across 932 bishop–knight exchanges in 842 TWIC Grandmaster games (770 independent exchanges, 631 matched controls).',
           'proj.chess.b2': 'Executed with 20,000 bootstrap resamples and 46 passing tests; median 4-ply Perft shifted by −25.41% in exchanges vs. +1.85% in controls, with a 50 CP slope of 0.21 CP/move (p = 0.846).',
-          'proj.chess.b3': 'Evaluated Stockfish search-depth stability across depths 8–22 ply.',
-          'proj.chess.footer': 'Preparing for GitHub & Zenodo release',
+          'proj.chess.b3': 'Analysis code, validation tests, and data-processing scripts are available directly on GitHub.',
           'proj.portfolyo.badge': '95,523 Daily Records',
           'proj.portfolyo.tag2': 'Time Series',
           'proj.portfolyo.b1': 'Per-stock time-series pipeline preparing 95,523 daily records across 78 equities alongside a two-stage Kronos (tokenizer + forecaster) fine-tuning workflow.',
@@ -1123,7 +1138,11 @@
           'edu.uoft.note': 'Autonomous vehicle kinematics, sensor models (LIDAR, IMU), and control fundamentals.',
           'skills.prog': 'Programming',
           'skills.embedded': 'Embedded & Systems',
-          'skills.compute': 'Compute, Data & Autonomy',
+          'skills.ai': 'AI-Assisted Engineering',
+          'skills.ai.t1': 'Generative AI Tools',
+          'skills.ai.t2': 'AI Coding Agents',
+          'skills.ai.t3': 'Architectural Guidance & Verification',
+          'skills.compute': 'Data & Compute',
           'skills.lang': 'Languages',
           'skills.lang.tr': 'Turkish',
           'skills.lang.trLevel': 'Native',
