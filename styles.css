@@ -191,6 +191,10 @@ header::before {
     line-height: 1.7;
 }
 
+.summary-text + .summary-text {
+    margin-top: 0.75rem;
+}
+
 /* Timeline (Education) */
 .timeline {
     position: relative;
